@@ -8,22 +8,27 @@
 import SwiftUI
 
 struct FeedCell: View {
+    let post:Post
+    
     var body: some View {
         VStack{
             //Profil Fotoğrafı ve kullanıcı adı
             HStack{
-                NetworkImageView(imageUrl: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQefTHpWUTaIL4OKo5Q_axdrU-7GKVk2-dZQa_igpUiPI54F0YsWmRaT3MpCbaOJCdPh7l8La0tQ-xJ73C_kfhNmI39WkjOjwLgdgkHKyWS4Q")
-                    .frame(width: 40,height: 40)
-                    .clipShape(Circle())
-                Text("Cristian Bale")
-                    .font(.footnote)
-                    .fontWeight(.bold)
-                    .foregroundStyle(Color("customBlackColor"))
+                
+                if let user = post.user{
+                    NetworkImageView(imageUrl: user.profilePictureUrl ?? " " )
+                        .frame(width: 40,height: 40)
+                        .clipShape(Circle())
+                    Text(user.username)
+                        .font(.footnote)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Color("customBlackColor"))
+                }
                 Spacer()
             }.padding(.leading,8)
             
             //Post Görseli
-            NetworkImageView(imageUrl: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTtSUvY9UayIU0IoicKekxCJam-uXWUHB91AfN7EncIhn_YAZZ-7AEyJljuzp90Ck9P-b7FE9U")
+            NetworkImageView(imageUrl: post.imageUrl)
                 .frame(height: 400)
                 .clipShape(Rectangle())
             
@@ -32,7 +37,7 @@ struct FeedCell: View {
                 Button{
                     
                 }label: {
-                    PostStatView(text: "300K", image: "heart")
+                    PostStatView(text: "\(post.likes)", image: "heart")
                 }
                 
                 Button{
@@ -52,15 +57,15 @@ struct FeedCell: View {
                 .padding(.top,4)
                 .foregroundStyle(Color("customBlackColor"))
             
-            HStack{
-                Text("Cristian Bale").fontWeight(.semibold)
-                +
-                Text("The Dark Knight is now available on Apple TV")
-            }.frame(maxWidth: .infinity, alignment: .leading)
-            .font(.footnote)
-            .padding(.leading,10)
-            
-            Text("10h ago")
+                HStack{
+                    Text(post.user?.username ?? "").fontWeight(.semibold)
+                    +
+                    Text(post.caption)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                .font(.footnote)
+                .padding(.leading,10)
+            //Şuanki zamanı gösteriyor düzeltme gelecek
+            Text("\(post.timestamp.formatted(.dateTime.hour(.twoDigits(amPM: .abbreviated)))) ago")
                 .font(.footnote)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading,10)
@@ -72,7 +77,7 @@ struct FeedCell: View {
 }
 
 #Preview {
-    FeedCell()
+    FeedCell(post: Post.MOCK_POSTS[0])
 }
 
 struct PostStatView: View {

@@ -13,26 +13,17 @@ struct LoginView: View {
     
     var body: some View {
         NavigationStack{
+            Spacer()
             NetworkImageView(imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYsW-Rf649MT5w_uEMRdR55QHY0BM4xJLsjt4wzH8WVzDDO6sehZ507jq2444yqP4fgQ&usqp=CAU")
                 .frame(width: 100, height: 60)
             
-            VStack{
+            VStack(spacing: 8){
                 TextField("Enter Your email", text: $email)
                     .autocapitalization(.none)
-                    .font(.subheadline)
-                    .padding(12)
-                    .background(Color(.systemGray6))
-                    .cornerRadius(10)
-                    .padding(.horizontal,24)
-                SecureField("Enter Your password", text: $password)
+                    .modifier(IGTextFieldModifier())
+                SecureFieldWithButton("Enter Your password", text: $password)
                     .autocapitalization(.none)
-                    .font(.subheadline)
-                    .padding(12)
-                    .background(Color(.systemGray6))
-                    .cornerRadius(10)
-                    .padding(.horizontal,24)
             }
-            
             Button{
                 
             }label: {
@@ -48,6 +39,21 @@ struct LoginView: View {
                         .stroke(.gray,lineWidth: 2)
                 }
                 .padding(.horizontal,24)
+                .padding(.top,12)
+            
+            Spacer()
+            Divider()
+            NavigationLink{
+                RegisterView()
+                    .navigationBarBackButtonHidden(true)
+            }label: {
+                HStack{
+                    Text("Don't have an account?")
+                    Text("Sign Up")
+                        .fontWeight(.bold)
+                    
+                }
+            }
 
         }
     }

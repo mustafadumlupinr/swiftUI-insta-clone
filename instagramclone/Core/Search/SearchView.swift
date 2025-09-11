@@ -9,29 +9,37 @@ import SwiftUI
 
 struct SearchView: View {
     @State var searchText: String = ""
-    
     var body: some View {
         NavigationStack {
             ScrollView{
                 LazyVStack{
-                    ForEach(0...20, id: \.self){ user in
-                        HStack{
-                            NetworkImageView(imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaBC7ZUw1LiZ-OjaOznQcPggMp7u-CGr2ILA&s")
-                                .frame(width: 40,height: 40)
-                                .clipShape(Circle())
-                            VStack(alignment: .leading){
-                                Text("Scarlett Johansson")
-                                    .fontWeight(.bold)
-                                Text("@scarlettjohansson")
-                                    .font(.caption)
+                    ForEach(User.MOCK_USER){ user in
+                        NavigationLink(value:user) {
+                            HStack{
+                                NetworkImageView(imageUrl: user.profilePictureUrl ?? "")
+                                    .frame(width: 40,height: 40)
+                                    .clipShape(Circle())
+                                VStack(alignment: .leading){
+                                    if let fullName = user.fullName{
+                                        Text(fullName)
+                                            .fontWeight(.bold)
+                                    }
+                                    Text("@\(user.username)")
+                                        .font(.caption)
+                                }
+                                Spacer()
                             }
-                        }
+                        }.foregroundStyle(Color("customBlackColor"))
                     }
-                }
+                }.padding(.horizontal,12)
                 .searchable(text: $searchText,prompt: "Search...")
-            }.navigationTitle("Explore")
-                .navigationBarTitleDisplayMode(.inline)
-        }
+            }
+            .navigationDestination(for:User.self, destination: { user in
+                ProfileView(user: user)
+            })
+            .navigationTitle("Explore")
+            .navigationBarTitleDisplayMode(.inline)
+        }.tint(Color("customBlackColor"))
     }
 }
 
