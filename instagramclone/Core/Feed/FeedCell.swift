@@ -18,6 +18,7 @@ struct FeedCell: View {
                 Text("Cristian Bale")
                     .font(.footnote)
                     .fontWeight(.bold)
+                    .foregroundStyle(Color("customBlackColor"))
                 Spacer()
             }.padding(.leading,8)
             
