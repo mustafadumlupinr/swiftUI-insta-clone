@@ -14,19 +14,26 @@ struct ProfileView: View {
         .init(.flexible(),spacing: 1)
     ]
     
+    let user: User
+    
+        init(user: User) {
+        self.user = user
+    }
+    
     var body: some View {
-        NavigationStack {
-                VStack{
+       // NavigationStack {
+        VStack(){
                     //İsim ve açıklama kısmı
-                    HStack () {
-                        NetworkImageView(imageUrl: "https://www.biyografiler.com/personpicture/cristianoronaldo.jpg")
+                    HStack{
+                        NetworkImageView(imageUrl: user.profilePictureUrl ?? "")
                             .frame(width: 80, height: 80)
                             .padding(10)
                             .clipShape(Circle())
                             .overlay(Circle().stroke(.gray, lineWidth: 3))
+                            .padding(.leading,16)
                         
                         VStack(alignment: .leading){
-                            Text("Mustafa Dumlupınar")
+                            Text(user.fullName ?? "")
                                 .font(.headline)
                             HStack(spacing:35){
                                 UserStatView(upperText: 0, lowerText: "posts")
@@ -35,17 +42,20 @@ struct ProfileView: View {
                             }
                         }.padding(.horizontal,8)
                         
+                        Spacer()
+                        
                     }
                     
-                    Button(action: {},
-                           label:{
+                    Button{
+                        
+                    } label:{
                         Text("Edit Profile")
                             .font(.subheadline)
                             .fontWeight(.bold)
                             .frame(width: 360,height: 32)
                             .foregroundStyle(Color("buttonTextColor"))
                             .overlay(RoundedRectangle(cornerRadius: 8).stroke(.gray, lineWidth: 1))
-                    })
+                    }
                     
                     Divider().background(Color("customBlackColor"))
                     
@@ -60,11 +70,15 @@ struct ProfileView: View {
                         }
                     }
                     
-                }.navigationTitle("Profile").navigationBarTitleDisplayMode(.inline).toolbar{
-                ToolbarItem(placement: .topBarTrailing) {
-                    Image(systemName: "line.3.horizontal")
                 }
-            }
-        }
+                .navigationTitle("Profile")
+                .navigationBarTitleDisplayMode(.inline)
+                
+      //  }
     }
+}
+
+
+#Preview {
+    ProfileView(user: User.MOCK_USER[0])
 }

@@ -12,8 +12,8 @@ struct FeedView: View {
         NavigationStack {
             ScrollView{
                 LazyVStack{
-                    ForEach(1...10,id: \.self){index in
-                        FeedCell()
+                    ForEach(Post.MOCK_POSTS){post in
+                        FeedCell(post: post)
                         
                     }
                 }.padding(.top,8)
