@@ -8,17 +8,15 @@
 import SwiftUI
 
 struct ProfileView: View {
-    private let gridItems : [GridItem] = [
-        .init(.flexible(), spacing: 1),
-        .init(.flexible(), spacing: 1),
-        .init(.flexible(),spacing: 1)
-    ]
+   
     
     let user: User
     
-        init(user: User) {
-        self.user = user
+    var posts: [Post] {
+        return Post.MOCK_POSTS.filter({$0.user?.username == user.username})
     }
+    
+   
     
     var body: some View {
        // NavigationStack {
@@ -58,17 +56,10 @@ struct ProfileView: View {
                     }
                     
                     Divider().background(Color("customBlackColor"))
+            
+                PostGridView(posts: posts)
                     
-                    ScrollView {
-                        LazyVGrid(columns: gridItems, spacing: 1){
-                            ForEach(0...10,id: \.self){ index in
-                                NetworkImageView(imageUrl: "https://www.biyografiler.com/personpicture/cristianoronaldo.jpg")
-                                
-                                
-                            }
-                            
-                        }
-                    }
+                    
                     
                 }
                 .navigationTitle("Profile")

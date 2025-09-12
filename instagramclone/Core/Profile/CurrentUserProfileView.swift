@@ -9,17 +9,17 @@ import SwiftUI
 
 struct CurrentUserProfileView: View {
     
-    private let gridItems : [GridItem] = [
-        .init(.flexible(), spacing: 1),
-        .init(.flexible(), spacing: 1),
-        .init(.flexible(),spacing: 1)
-    ]
+   let user: User
+    
+    var posts: [Post] {
+        return Post.MOCK_POSTS.filter({$0.user?.username == user.username})
+    }
     var body: some View {
         // NavigationStack {
                  VStack{
                      //İsim ve açıklama kısmı
                      HStack () {
-                         NetworkImageView(imageUrl: "https://www.biyografiler.com/personpicture/cristianoronaldo.jpg")
+                         NetworkImageView(imageUrl:user.profilePictureUrl ?? "")
                              .frame(width: 80, height: 80)
                              .padding(10)
                              .clipShape(Circle())
@@ -49,16 +49,7 @@ struct CurrentUserProfileView: View {
                      
                      Divider().background(Color("customBlackColor"))
                      
-                     ScrollView {
-                         LazyVGrid(columns: gridItems, spacing: 1){
-                             ForEach(0...10,id: \.self){ index in
-                                 NetworkImageView(imageUrl: "https://www.biyografiler.com/personpicture/cristianoronaldo.jpg")
-                                 
-                                 
-                             }
-                             
-                         }
-                     }
+                     PostGridView(posts: posts)
                      
                  }.navigationTitle("Profile").navigationBarTitleDisplayMode(.inline).toolbar{
                  ToolbarItem(placement: .topBarTrailing) {
@@ -70,5 +61,5 @@ struct CurrentUserProfileView: View {
 }
 
 #Preview {
-    CurrentUserProfileView()
+    CurrentUserProfileView(user: User.MOCK_USER[0])
 }
